@@ -36,7 +36,7 @@ export function createMarkdownRenderer(plugins?: Partial<PluginSettings>): Markd
     html: true,
     linkify: true,
     typographer: p.typographer,
-    breaks: true,
+    breaks: false,
     highlight(str, lang) {
       // Mermaid blocks get a placeholder div, not syntax highlighting
       if (p.mermaid && lang && lang.trim().toLowerCase() === 'mermaid') {

@@ -134,3 +134,31 @@ describe('math', () => {
     expect(html).toContain('$x^2$');
   });
 });
+
+describe('line breaks inside a paragraph', () => {
+  it('renders one image per source line without a <br>', () => {
+    const md = [
+      '<div align="center">',
+      '',
+      '<img src="docs/assets/img/logo.png" alt="Arcadium" width="560">',
+      '',
+      '[![Licence: GPL-3.0-only](https://img.shields.io/badge/licence-GPL--3.0--only-blue)](LICENSE)',
+      '![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)',
+      '![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-FCC624)',
+      '![macOS arm64](https://img.shields.io/badge/macOS-arm64-000000)',
+      '[![SDL 3](https://img.shields.io/badge/SDL-3-1B5299)](https://libsdl.org)',
+      '<!-- CI badge -->',
+      '',
+      '</div>',
+      '',
+    ].join('\n');
+    const html = createMarkdownRenderer().render(md);
+    expect(html).not.toContain('<br');
+  });
+
+  it('joins a plain two-line paragraph into a single <p> without a <br>', () => {
+    const html = createMarkdownRenderer().render('line one\nline two');
+    expect(html.match(/<p[ >]/g) ?? []).toHaveLength(1);
+    expect(html).not.toContain('<br');
+  });
+});
