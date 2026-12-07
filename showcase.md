@@ -25,7 +25,7 @@ This document demonstrates every rendering feature supported by the Markdown Pre
 
 Regular paragraph text with a comfortable line-height and max-width constraint. Long paragraphs should wrap naturally without horizontal overflow, even when they contain long inline code spans like `resources/vue/modules/admin/modules/hiring/details/partials/Attachments.vue` which should break across lines.
 
-This line has a single newline before it — with `breaks: true`, it renders as a `<br>`.
+This line has a single newline before it, so it joins the previous line with a space, as on GitHub. End a line with a backslash or two trailing spaces for a hard break.
 
 **Bold text** for emphasis.
 *Italic text* for secondary emphasis.

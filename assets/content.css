@@ -926,11 +926,9 @@ body.md-preview.font-serif .md-sidebar {
 
 /* ── Images ── */
 .md-body img {
-  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 4px;
-  margin: 0 auto 20px;
 }
 
 /* ── Definition Lists ── */
